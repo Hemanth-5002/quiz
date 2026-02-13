@@ -85,7 +85,7 @@ app.post('/api/auth/login', async (req, res) => {
 
 // Submit Score
 app.post('/api/scores', async (req, res) => {
-    const { email, score, topic } = req.body;
+    const { email, score, total, topic } = req.body;
     try {
         const [users] = await db.promise().query('SELECT id FROM users WHERE email = ?', [email]);
         if (users.length === 0) {
@@ -108,7 +108,7 @@ app.post('/api/scores', async (req, res) => {
                     <p>Hello,</p>
                     <p>You have successfully completed the quiz on <strong>${topic}</strong>.</p>
                     <div style="background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin: 20px 0;">
-                        <p style="font-size: 18px;"><strong>Result:</strong> ${score}%</p>
+                        <p style="font-size: 24px;"><strong>Score:</strong> ${score} / ${total || 10}</p>
                     </div>
                     <p>Keep up the great work!</p>
                     <hr>

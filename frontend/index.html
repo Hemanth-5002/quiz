@@ -552,22 +552,26 @@
             showView('quiz-view');
             document.getElementById('question-container').classList.add('hidden');
             document.getElementById('loading-spinner').classList.remove('hidden');
+            
             let score = 0;
-            currentQuestions.forEach((q, idx) => { if (userAnswers[idx] === q.answer) score++; });
-            const final = (score / currentQuestions.length) * 100;
+            const totalQuestions = currentQuestions.length;
+            currentQuestions.forEach((q, idx) => { 
+                if (userAnswers[idx] === q.answer) score++; 
+            });
 
             // SAVE TO MYSQL BACKEND
             try {
                 await callBackend('/scores', 'POST', {
                     email: userEmail,
-                    score: final,
+                    score: score,
+                    total: totalQuestions,
                     topic: selectedTopic
                 });
             } catch (e) {
                 console.error("Failed to save score to MySQL:", e);
             }
 
-            document.getElementById('final-score').innerText = `${final.toFixed(0)}%`;
+            document.getElementById('final-score').innerText = `${score} / ${totalQuestions}`;
             document.getElementById('user-display-email').innerText = userEmail;
             showView('results-view');
         }
